@@ -1,4 +1,4 @@
-import { startControlPanelServer } from "./Servers/control_panel_server.js";
+//import { startControlPanelServer } from "./Servers/control_panel_server";
 import { startDiscordServer } from "./Servers/discord_server.js";
 import { startT2TServer } from "./Servers/t2t_server.js";
 

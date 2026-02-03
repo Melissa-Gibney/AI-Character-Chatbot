@@ -1,4 +1,4 @@
-import { WebSocketServer } from "ws";
+import { WebSocketServer } from "../../node_modules/@types/ws/index.js";
 //import { postEvent } from "../event.js";
 
 export const controlPanelServer = new WebSocketServer({ 

@@ -1,7 +1,7 @@
 import { subscribe } from "../event.js"
 
 function handleDiscordMessageRecieved(data: string[][]) {
-    if("message" in data[1] && "author" in data[1]) {
+    if(data[1] && "message" in data[1] && "author" in data[1]) {
         console.log("Discord Message Recieved - " + data[1]["author"] + ": " + data[1]["message"]);
     }
     else {
