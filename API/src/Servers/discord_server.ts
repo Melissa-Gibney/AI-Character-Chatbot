@@ -13,7 +13,7 @@ export function startDiscordServer() {
         socket.on('message', (message) => {
             const discordMessage = JSON.parse(message.toString());
             // console.log("The discord message is " + discordMessage["message"]);
-            postEvent("Discord Message Recieved", discordMessage["message"]);
+            postEvent("Discord Message Received", discordMessage["message"]);
         });
     
         socket.on('close', () => {

@@ -24,3 +24,13 @@ export function postEvent(eventType: string, data: Object) {
         fn(data);
     })
 }
+
+export function printSubscribers() {
+    subscribers.forEach((nameAndFunction, eventType) => {
+        console.log("Event Type: " + eventType)
+        console.log("     Functions:")
+        nameAndFunction.forEach((func) => {
+            console.log("          " + func.name)
+        })
+    })
+}

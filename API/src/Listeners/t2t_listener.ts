@@ -11,5 +11,5 @@ function handleDiscordMessageRecieved(data: Object) {
 }
     
 export default function setupT2TListener() {
-    subscribe("T2T Listener", "Discord Message Recieved", handleDiscordMessageRecieved);
+    subscribe("T2T Listener", "Discord Message Received", handleDiscordMessageRecieved);
 }
