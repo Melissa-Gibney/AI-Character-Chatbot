@@ -1,5 +1,6 @@
-import { WebSocketServer } from "../../node_modules/@types/ws/index.js";
+import { WebSocketServer } from "ws";
 import { postEvent } from "../event.js";
+import type { DiscordMessage } from "../interfaces/DiscordMessage.js";
 
 //Create Websocket Servers
 export const discordServer = new WebSocketServer({
@@ -11,7 +12,7 @@ export function startDiscordServer() {
         console.log('Discord connected');
     
         socket.on('message', (message) => {
-            const discordMessage = JSON.parse(message.toString());
+            const discordMessage: DiscordMessage = JSON.parse(message.toString());
             // console.log("The discord message is " + discordMessage["message"]);
             postEvent("Discord Message Received", discordMessage["message"]);
         });

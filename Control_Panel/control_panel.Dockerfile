@@ -36,7 +36,7 @@ RUN npm install --dev
 COPY / .
 
 # Expose the port that the application listens on.
-EXPOSE 5173
+EXPOSE 4173
 
 # Run the application.
-CMD ["npm", "run", "dev"]
+CMD ["npm", "run", "start"]

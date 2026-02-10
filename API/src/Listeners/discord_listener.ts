@@ -1,5 +1,5 @@
 import { subscribe } from "../event.js";
-import { discordServer } from "../Servers/discord_server.js";
+import { discordServer } from "../servers/discord_server.js";
 
 function handleT2TResponseGenerated(data: string[][]) {
     if (data[1] && "response" in data[1]) {

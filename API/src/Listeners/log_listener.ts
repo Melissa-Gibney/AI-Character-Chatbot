@@ -1,12 +1,14 @@
 import { subscribe } from "../event.js"
+import type { DiscordMessage } from "../interfaces/DiscordMessage.js";
 
-function handleDiscordMessageRecieved(data: string[][]) {
-    if(data[1] && "message" in data[1] && "author" in data[1]) {
-        console.log("Discord Message Received - " + data[1]["author"] + ": " + data[1]["message"]);
-    }
-    else {
-        console.log("Discord Message Received - INVALID MESSAGE FORMAT");
-    }
+function handleDiscordMessageRecieved(data: DiscordMessage) {
+    console.log("Discord Message Received - " + data["author"] + ": " + data["message"]);
+    // if(data[1] && "message" in data[1] && "author" in data[1]) {
+    //     console.log("Discord Message Received - " + data[1]["author"] + ": " + data[1]["message"]);
+    // }
+    // else {
+    //     console.log("Discord Message Received - INVALID MESSAGE FORMAT");
+    // }
 }
 
 function handleT2TResponseGenerated(data: string[]) {

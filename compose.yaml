@@ -5,21 +5,12 @@
 # https://github.com/docker/awesome-compose
 
 services:
-  # api:
-  #   container_name: api
-  #   build:
-  #     dockerfile: api.Dockerfile
-  #     context: API/
-  #   ports:
-  #     - 8080:8080
-  #     - 8081:8081
-  #   networks:
-  #     - api
   api:
     container_name: api
     build:
       dockerfile: api.Dockerfile
       context: API/
+      target: build
     ports:
       - 8080:8080
       - 8081:8081
@@ -29,6 +20,7 @@ services:
     volumes:
       - ./API:/app
       - API_Node_Modules:/app/node_modules
+  
   control_panel:
     container_name: control_panel
     build:
@@ -39,10 +31,11 @@ services:
     networks:
       - api
     ports:
-      - 5173:5173
+      - 4173:4173
     volumes:
       - ./Control_Panel:/app
       - Control_Panel_Node_Modules:/app/node_modules
+  
   discord_bot:
     container_name: discord_bot
     build:
@@ -52,6 +45,7 @@ services:
       - api
     networks:
       - api
+  
   t2t:
     container_name: t2t
     build:

@@ -1,4 +1,4 @@
-import { WebSocketServer } from "../../node_modules/@types/ws/index.js";
+import { WebSocketServer } from "ws";
 //import { postEvent } from "../event.js";
 
 export const t2tServer = new WebSocketServer({ 
