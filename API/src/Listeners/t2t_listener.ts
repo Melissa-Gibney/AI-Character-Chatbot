@@ -1,13 +1,11 @@
 import { subscribe } from "../event.js";
-import { t2tServer } from "../servers/t2t_server.js";
+import { broadcastDiscordMessageToT2T, t2tServer } from "../servers/t2t_server.js";
 import { discordServer } from "../servers/discord_server.js";
+import type { DiscordMessage } from "../interfaces/DiscordMessage.js";
 
-function handleDiscordMessageRecieved(data: Object) {
-    // asyncio.create_task(sendRequest(data[0], data[1])) // TODO hookup T2T
-    console.log("Trying to send data to t2t");
-    t2tServer.emit(JSON.stringify(data));
-    console.log("Data should have been sent to t2t");
-    // discordServer.socket.send(JSON.stringify({"response": "This is from the t2t listener!!!! Yay!!!!"}))
+function handleDiscordMessageRecieved(data: DiscordMessage) {
+    console.log("Sending Discord Message to T2T");
+    broadcastDiscordMessageToT2T(data);
 }
     
 export default function setupT2TListener() {
