@@ -22,3 +22,17 @@ export function startDiscordServer() {
         });
     })
 }
+
+export function broadcastMessageToDiscord(data: DiscordMessage) {
+    if (!discordServer) {
+        console.log("T2T server is null, so the data will not be broadcast")
+        return;
+    }
+
+    const payload = JSON.stringify(data);
+    discordServer.clients.forEach((client) => {
+        if (client.readyState === WebSocket.OPEN) {
+            client.send(payload);
+        }
+    });
+}

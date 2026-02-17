@@ -1,10 +1,10 @@
 import { subscribe } from "../event.js";
-import { discordServer } from "../servers/discord_server.js";
+import type { DiscordMessage } from "../interfaces/DiscordMessage.js";
+import { broadcastMessageToDiscord, discordServer } from "../servers/discord_server.js";
 
-function handleT2TResponseGenerated(data: string[][]) {
-    if (data[1] && "response" in data[1]) {
-        discordServer.emit(JSON.stringify(data[1]["response"]));
-    }
+function handleT2TResponseGenerated(data: DiscordMessage) {
+    console.log("Sending T2T Response to Discord");
+    broadcastMessageToDiscord(data);
 }
 
 export default function setupDiscordListener() {

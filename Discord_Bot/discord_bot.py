@@ -21,8 +21,8 @@ async def getMessageResponse(data):
         response = await ws.recv()
         response = json.loads(response)
         print(f"Recieved response: {json.dumps(response)}")
-        if "response" in response:
-            return response["response"]
+        if "message" in response:
+            return response["message"]
         return None
 
 #Gets the result of the LLM by passing the message data to the Flask API

@@ -5,13 +5,8 @@ function handleDiscordMessageRecieved(data: DiscordMessage) {
     console.log("Discord Message Received - " + data["author"] + ": " + data["message"]);
 }
 
-function handleT2TResponseGenerated(data: string[]) {
-    if ("response" in data) {
-        console.log("T2T Response Received - " + data["response"]);
-    }
-    else {
-        console.log("T2T Response Received - INVALID RESPONSE FORMAT");
-    }
+function handleT2TResponseGenerated(data: DiscordMessage) {
+    console.log("T2T Response Received - " + data.message);
 }
 
 export default function setupLogListener(){
