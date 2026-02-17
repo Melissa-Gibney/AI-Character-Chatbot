@@ -1,4 +1,6 @@
 import { WebSocketServer } from "ws";
+import type { Message } from "../interfaces/Message.js";
+import { postEvent } from "../event.js";
 //import { postEvent } from "../event.js";
 
 export const controlPanelServer = new WebSocketServer({ 
@@ -10,8 +12,8 @@ export function startControlPanelServer() {
         console.log('Control Panel connected');
 
         socket.on('message', (message) => {
-            console.log(`Received: ${message.toString()}`);
-            socket.send(`Server: ${message.toString()}`);
+            const parsedMessage: Message = JSON.parse(message.toString());
+            postEvent("Discord Message Received", parsedMessage);
         });
 
         socket.on('close', () => {

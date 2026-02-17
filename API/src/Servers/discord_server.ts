@@ -1,6 +1,6 @@
 import { WebSocketServer } from "ws";
 import { postEvent } from "../event.js";
-import type { DiscordMessage } from "../interfaces/DiscordMessage.js";
+import type { Message } from "../interfaces/Message.js";
 
 //Create Websocket Servers
 export const discordServer = new WebSocketServer({
@@ -12,9 +12,8 @@ export function startDiscordServer() {
         console.log('Discord connected');
     
         socket.on('message', (message) => {
-            const discordMessage: DiscordMessage = JSON.parse(message.toString());
-            // console.log("The discord message is " + discordMessage["message"]);
-            postEvent("Discord Message Received", discordMessage);
+            const parsedMessage: Message = JSON.parse(message.toString());
+            postEvent("Discord Message Received", parsedMessage);
         });
     
         socket.on('close', () => {
@@ -23,7 +22,7 @@ export function startDiscordServer() {
     })
 }
 
-export function broadcastMessageToDiscord(data: DiscordMessage) {
+export function broadcastMessageToDiscord(data: Message) {
     if (!discordServer) {
         console.log("T2T server is null, so the data will not be broadcast")
         return;

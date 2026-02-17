@@ -1,5 +1,5 @@
 import { WebSocketServer } from "ws";
-import type { DiscordMessage } from "../interfaces/DiscordMessage.js";
+import type { Message } from "../interfaces/Message.js";
 import { postEvent } from "../event.js";
 //import { postEvent } from "../event.js";
 
@@ -12,10 +12,9 @@ export function startT2TServer() {
         console.log('T2T connected');
 
         socket.on('message', (message) => {
-            const t2tMessage: DiscordMessage = JSON.parse(message.toString());
-            console.log(`Received: ${t2tMessage.message}`);
+            const t2tMessage: Message = JSON.parse(message.toString());
+            //console.log(`Received: ${t2tMessage.message}`);
             postEvent("T2T Response Generated", t2tMessage);
-            //socket.send(`Server: ${message.toString()}`);
         });
 
         socket.on('close', () => {
@@ -24,7 +23,7 @@ export function startT2TServer() {
     });
 }
 
-export function broadcastDiscordMessageToT2T(data: DiscordMessage) {
+export function broadcastDiscordMessageToT2T(data: Message) {
     if (!t2tServer) {
         console.log("T2T server is null, so the data will not be broadcast")
         return;

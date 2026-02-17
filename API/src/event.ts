@@ -11,18 +11,14 @@ class SubscriberAction {
 }
 
 export function subscribe(listenerName: string, eventType: string, fn: Function) {
-    // console.log(listenerName + " subscribed to " + eventType + " event");
     let actions: SubscriberAction[] = [];
     if (subscribers.has(eventType)) {
-        // console.log(eventType + " was in subscribers")
         subscribers.get(eventType)?.forEach((action) => {
             actions.push(action);
         })
     }
     actions.push(new SubscriberAction(listenerName, fn));
     subscribers.set(eventType, actions);
-
-    // console.log(subscribers);
 }
 
 export function postEvent(eventType: string, data: Object) {

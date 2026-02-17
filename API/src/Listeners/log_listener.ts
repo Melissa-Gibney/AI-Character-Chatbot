@@ -1,11 +1,11 @@
 import { subscribe } from "../event.js"
-import type { DiscordMessage } from "../interfaces/DiscordMessage.js";
+import type { Message } from "../interfaces/Message.js";
 
-function handleDiscordMessageRecieved(data: DiscordMessage) {
-    console.log("Discord Message Received - " + data["author"] + ": " + data["message"]);
+function handleDiscordMessageRecieved(data: Message) {
+    console.log("Discord Message Received - " + data.author + ": " + data.message);
 }
 
-function handleT2TResponseGenerated(data: DiscordMessage) {
+function handleT2TResponseGenerated(data: Message) {
     console.log("T2T Response Received - " + data.message);
 }
 

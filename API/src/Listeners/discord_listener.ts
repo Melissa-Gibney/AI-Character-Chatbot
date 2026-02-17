@@ -1,8 +1,8 @@
 import { subscribe } from "../event.js";
-import type { DiscordMessage } from "../interfaces/DiscordMessage.js";
-import { broadcastMessageToDiscord, discordServer } from "../servers/discord_server.js";
+import type { Message } from "../interfaces/Message.js";
+import { broadcastMessageToDiscord } from "../servers/discord_server.js";
 
-function handleT2TResponseGenerated(data: DiscordMessage) {
+function handleT2TResponseGenerated(data: Message) {
     console.log("Sending T2T Response to Discord");
     broadcastMessageToDiscord(data);
 }
