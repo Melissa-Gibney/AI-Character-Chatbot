@@ -8,14 +8,13 @@
 
 ARG NODE_VERSION=22.12.0
 
-# DEVELOPMENT
-
 FROM node:${NODE_VERSION}-alpine AS build
 
 WORKDIR /app
 
 COPY package*.json /app
 
+# Install all dependencies including dev deps
 RUN npm install --dev
 
 # Copy the rest of the source files into the image.

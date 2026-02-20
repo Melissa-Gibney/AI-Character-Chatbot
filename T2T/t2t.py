@@ -2,13 +2,13 @@ import asyncio
 import json
 import traceback
 import open_ai_model
-import websockets
+import websockets # type: ignore
 
 apiURL = "ws://api:8081/"
 
 
 def createPrompt(message, author):
-    return f"{author} says: {message}\nVervada says: "
+    return f"{author} says: {message} Vervada says: "
 
 
 def getOpenAIOutput(message, author, context):
@@ -56,7 +56,7 @@ async def getT2TResponse(retries: int = 0):
                         aiOutput = getOpenAIOutput(message, author, context)
                         print(aiOutput)
 
-                        response = {"author": "Bot", "message": aiOutput}
+                        response = {"author": "T2T", "message": aiOutput}
                         await ws.send(json.dumps(response))
                         print("Sent response to API")
                     except Exception as e:
